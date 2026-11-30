@@ -1,0 +1,740 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>b4n1-telemetry — Sovereign Execution Telemetry</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="One binary: events appended to a local store, scrubbed before they reach disk, read back through a bounded cursor API — no SaaS, no Docker, no database">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-0392ca55.css">
+        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-16dfc3ec.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-9583196d.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">b4n1-telemetry — Sovereign Execution Telemetry</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/B4N1-com/b4n1-telemetry" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="b4n1-telemetry"><a class="header" href="#b4n1-telemetry">b4n1-telemetry</a></h1>
+<p>Telemetry you own. Events are appended to a local JSONL store, scrubbed at
+ingest — before bytes reach disk — and read back through a bounded cursor API.
+One portable binary: no Docker, no Postgres, no Kafka, no SaaS.</p>
+<h2 id="what-it-is"><a class="header" href="#what-it-is">What it is</a></h2>
+<ul>
+<li><strong>A collector</strong> (<code>telemetry-server</code>) that accepts batches on
+<code>POST /api/v1/events</code> and answers reads on the same HTTP surface.</li>
+<li><strong>Seven thin SDKs</strong> (Python, JavaScript, .NET, Ruby, PHP, Go, Java) that speak
+one wire format. A fix in the format reaches all of them at once.</li>
+<li><strong>A CLI</strong> over the same store: <code>query</code>, <code>issues</code>, <code>trace</code>, <code>releases</code>,
+<code>stats</code>, <code>tail</code>, <code>purge</code>, <code>capture</code>, plus an offline <code>demo</code> and <code>docs</code>.</li>
+<li><strong>Agents can query it</strong>: <code>telemetry-server mcp</code> speaks JSON-RPC 2.0 over
+stdio, so an MCP client reads real errors instead of shelling out.</li>
+</ul>
+<h2 id="what-it-is-not"><a class="header" href="#what-it-is-not">What it is not</a></h2>
+<ul>
+<li>Not a metrics time-series database. It stores events (log-shaped) with a
+level, an app, a module, a message, structured <code>data</code> and a backtrace.</li>
+<li>Not a hosted product. The data directory is yours; nothing leaves the machine
+unless you configure a webhook or forward it yourself.</li>
+<li>Not a replacement for a log file on the same volume: the store is capped
+(64 MiB by default) and compacts on a line boundary.</li>
+</ul>
+<h2 id="why-one-binary"><a class="header" href="#why-one-binary">Why one binary</a></h2>
+<p>The capability that matters is <em>reading the failure back</em>. A collector you can
+query with the same binary that ingested — and that runs from a single file
+with zero runtime dependencies — is what makes it usable on a small machine, on
+a client install, or in front of an app that cannot carry a stack of services.</p>
+<p>Paid tiers add <code>alerts</code> (webhooks) and <code>export</code>. The observability core
+(<code>serve</code>, ingest, <code>query</code>, <code>issues</code>, <code>trace</code>, <code>stats</code>, <code>tail</code>, <code>purge</code>, <code>demo</code>,
+<code>docs</code>, the TUI) is community and needs no key.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="install"><a class="header" href="#install">Install</a></h1>
+<h2 id="the-collector"><a class="header" href="#the-collector">The collector</a></h2>
+<p>The collector is the <code>telemetry-server</code> binary. Build it from the crate or use
+a release artifact:</p>
+<pre><code class="language-bash">bash cli.sh telemetry build     # release binary
+bash cli.sh telemetry start     # collector on :9450
+bash cli.sh telemetry status    # pid, port, /health
+bash cli.sh telemetry stop
+</code></pre>
+<p>It is a standalone Linux/macOS/Windows binary with no runtime dependency: no
+interpreter, no database, no container.</p>
+<h2 id="the-sdks"><a class="header" href="#the-sdks">The SDKs</a></h2>
+<p>One wire format, seven thin wrappers. Every wrapper is standard-library only —
+it posts a JSON batch, keeps a bounded queue and honours <code>Retry-After</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Language</th><th>Registry</th><th>Command</th></tr>
+</thead>
+<tbody>
+<tr><td>Python</td><td>PyPI</td><td><code>pip install b4n1-telemetry</code></td></tr>
+<tr><td>JavaScript</td><td>npm</td><td><code>npm install b4n1-telemetry</code></td></tr>
+<tr><td>.NET</td><td>NuGet</td><td><code>dotnet add package B4n1.Telemetry</code></td></tr>
+<tr><td>Ruby</td><td>RubyGems</td><td><code>gem install b4n1_telemetry</code></td></tr>
+<tr><td>PHP</td><td>Packagist</td><td><code>composer require b4n1/b4n1-telemetry</code></td></tr>
+<tr><td>Go</td><td>module</td><td><code>go get github.com/B4N1-com/b4n1-telemetry/sdks/go</code></td></tr>
+<tr><td>Java</td><td>JAR</td><td>built from the tree, distributed as a release artifact</td></tr>
+</tbody>
+</table>
+</div>
+<p>The scripts that generate the artifacts are in <code>sdks/</code>, one directory per
+language, each with its own tests.</p>
+<h2 id="next"><a class="header" href="#next">Next</a></h2>
+<ul>
+<li><a href="#quick-start">Quick start</a> — send your first event and read it back.</li>
+<li><a href="#ingest">Ingest</a> — envelope format, quotas, size caps.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="quick-start"><a class="header" href="#quick-start">Quick start</a></h1>
+<h2 id="1-start-the-collector"><a class="header" href="#1-start-the-collector">1. Start the collector</a></h2>
+<pre><code class="language-bash">bash cli.sh telemetry start
+bash cli.sh telemetry status
+</code></pre>
+<p>Defaults: port <code>9450</code>, data directory <code>/tmp/b4n1-telemetry</code>. Both are
+overridable through <code>B4N1_TELEMETRY_PORT</code> and <code>B4N1_TELEMETRY_DATA</code>.</p>
+<h2 id="2-send-an-event"><a class="header" href="#2-send-an-event">2. Send an event</a></h2>
+<p>With an SDK:</p>
+<pre><code class="language-python">from b4n1_telemetry import init
+
+telemetry = init(url="http://127.0.0.1:9450", app="demo")
+telemetry.capture("error", "boom", module="api")
+telemetry.flush()
+</code></pre>
+<p>From anything that cannot link the crate — a shell hook, a cron job, a CI step:</p>
+<pre><code class="language-bash">telemetry-server capture --app deploy --message "deploy failed" \
+    --data step=migrate --correlation-id "deploy-$CI_PIPELINE_ID"
+</code></pre>
+<p>Or raw HTTP:</p>
+<pre><code class="language-bash">curl -s http://127.0.0.1:9450/api/v1/events \
+    -H 'Content-Type: application/json' \
+    -d '[{"v":1,"event":{"timestamp":"2026-01-01T00:00:00Z","app":"demo","level":"error","message":"boom","module":"api"}}]'
+</code></pre>
+<h2 id="3-read-it-back"><a class="header" href="#3-read-it-back">3. Read it back</a></h2>
+<pre><code class="language-bash">bash cli.sh telemetry query --limit 20
+bash cli.sh telemetry issues
+bash cli.sh telemetry trace &lt;correlation_id&gt;
+bash cli.sh telemetry stats
+</code></pre>
+<h2 id="4-one-click-demo"><a class="header" href="#4-one-click-demo">4. One-click demo</a></h2>
+<pre><code class="language-bash">bash cli.sh telemetry demo
+</code></pre>
+<p><code>telemetry-server demo</code> starts an ephemeral collector, ingests five events,
+reads them back, groups them, resolves a correlation trace and prints the
+measured numbers plus this process’s resident memory. Offline and
+self-contained: nothing outside the machine is contacted.</p>
+<h2 id="5-offline-manual"><a class="header" href="#5-offline-manual">5. Offline manual</a></h2>
+<pre><code class="language-bash">bash cli.sh telemetry docs --list
+bash cli.sh telemetry docs --section query
+</code></pre>
+<p>The manual ships inside the binary, so it works on a client machine with no
+network and no web portal.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="ingest"><a class="header" href="#ingest">Ingest</a></h1>
+<h2 id="the-wire-format"><a class="header" href="#the-wire-format">The wire format</a></h2>
+<p><code>POST /api/v1/events</code> accepts a JSON <strong>array</strong> of v1 envelopes:</p>
+<pre><code class="language-json">[{"v":1,"event":{"timestamp":"2026-01-01T00:00:00Z","app":"svc","level":"error","message":"db down","module":"db"}}]
+</code></pre>
+<ul>
+<li><code>v</code> is the envelope version. An unknown version is rejected, never guessed.</li>
+<li><code>release</code> is optional (git sha, version tag, image tag) and omitted from the
+wire when unset, so older clients keep working.</li>
+<li>Rejections are typed <code>4xx</code> with
+<code>urn:b4n1:error:{malformed,unsupported-version,not-an-object,missing-event,empty-batch}</code>.
+A <code>500</code> is never a valid answer from this server.</li>
+</ul>
+<h2 id="capture--one-shot-ingest"><a class="header" href="#capture--one-shot-ingest"><code>capture</code> — one-shot ingest</a></h2>
+<pre><code class="language-bash">telemetry-server capture --app A --message TEXT [--level L] [--module M] \
+    [--correlation-id ID] [--release R] [--data k=v]... [--backtrace LINE]...
+</code></pre>
+<p>For anything that cannot link a crate: shell hooks, cron, CI steps, foreign
+binaries. Exit <code>0</code> when the collector accepted the event, <code>1</code> on
+transport/rejection, <code>2</code> on usage (missing <code>--app</code>/<code>--message</code>, unknown level,
+malformed <code>--data</code>). The level defaults to <code>error</code>, because that is what a
+capture hook is for.</p>
+<pre><code class="language-bash">./deploy.sh || telemetry-server capture --app deploy --message "deploy failed" \
+    --data step=migrate --correlation-id "deploy-$CI_PIPELINE_ID"
+</code></pre>
+<h2 id="size-caps"><a class="header" href="#size-caps">Size caps</a></h2>
+<p>A document is not an event.</p>
+<pre><code class="language-bash">B4N1_TELEMETRY_MAX_EVENT_BYTES=65536   # default; larger envelope =&gt; 413
+B4N1_TELEMETRY_MAX_FIELD_BYTES=8192    # default; larger message/data =&gt; truncated
+</code></pre>
+<p>An oversized envelope is rejected with <code>urn:b4n1:error:event-too-large</code> (the
+body names the actual size and the cap); a field past the cap is cut and marked
+<code>…[truncated]</code>. Both are reported by <code>stats</code>.</p>
+<h2 id="per-app-quotas"><a class="header" href="#per-app-quotas">Per-app quotas</a></h2>
+<p>One runaway service must not fill the store or starve the others. Quotas are
+per app, both optional, and live in <code>&lt;data-dir&gt;/quotas.json</code>:</p>
+<pre><code class="language-json">{
+  "default": { "events_per_sec": 200, "bytes_per_sec": 262144, "sample": 1.0 },
+  "apps": {
+    "noisy-frontend": { "events_per_sec": 50, "sample": 0.25 }
+  }
+}
+</code></pre>
+<p>Env defaults for every app without an override:
+<code>B4N1_TELEMETRY_RATE_EVENTS</code>, <code>B4N1_TELEMETRY_RATE_BYTES</code>,
+<code>B4N1_TELEMETRY_SAMPLE</code>. <code>0</code> means unmetered, which is the default: adding the
+collector to a new app never starts by dropping its events.</p>
+<ul>
+<li><strong>Over the limit → 429</strong>, <code>Retry-After: &lt;seconds&gt;</code> and
+<code>urn:b4n1:error:rate-limited</code>. The whole batch is refused and <strong>nothing is
+stored</strong>, so a client never has to guess which half landed.</li>
+<li><strong>Buckets are per app, not per fleet.</strong> A flooding app exhausts its own
+bucket and leaves a quiet one untouched.</li>
+<li><strong>Sampling is a deterministic stride</strong> (every 1/ratio-th event), not random:
+the same input gives the same decision twice, and the response reports
+<code>sampled</code> so a client can tell “accepted” from “accepted and thinned”.</li>
+<li><strong>A sampled-out event is not charged</strong> to the bucket, so lowering the ratio
+raises throughput instead of hitting the same 429.</li>
+<li><strong>A malformed <code>quotas.json</code> stops the collector</strong>, naming the field. Running
+unmetered because of a typo is the failure mode this avoids.</li>
+<li><code>/api/v1/stats</code> reports
+<code>apps[] = {app, seen, kept, sampled, rejected, events_per_sec, bytes_per_sec, sample}</code>,
+so an operator sees who floods without grepping logs.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="reading-query-issues-trace-releases"><a class="header" href="#reading-query-issues-trace-releases">Reading: query, issues, trace, releases</a></h1>
+<h2 id="query--one-page-of-events"><a class="header" href="#query--one-page-of-events"><code>query</code> — one page of events</a></h2>
+<p><code>GET /api/v1/events</code> (or <code>telemetry-server query</code>) returns one page with a
+continuation cursor:</p>
+<pre><code>--app NAME --level debug|info|warning|error|fatal
+--q TEXT --correlation-id ID --since RFC3339 --until RFC3339
+--limit 1..1000 --cursor BYTES
+</code></pre>
+<p><code>limit</code> bounds how many stored lines are scanned, not how many match; a page
+may contain fewer rows than the limit. <code>next_cursor</code> is the byte offset to pass
+back. <code>has_more</code> says whether the store continues after this page.</p>
+<pre><code class="language-bash">bash cli.sh telemetry query --app svc --level error --limit 20
+bash cli.sh telemetry query --q timeout --json
+</code></pre>
+<h2 id="issues--grouped-by-fingerprint"><a class="header" href="#issues--grouped-by-fingerprint"><code>issues</code> — grouped by fingerprint</a></h2>
+<p><code>GET /api/v1/issues</code> groups a bounded sample (200k events, 5000 groups) by
+fingerprint: app, level, normalized message, module and top stack frame.
+Volatile numbers and hex ids are collapsed, so <code>failed to open /tmp/x-1</code> and
+<code>/tmp/x-2</code> are one issue. <code>truncated</code> and <code>overflow</code> are reported instead of
+being hidden.</p>
+<p>Groups that are still similar are merged:</p>
+<ul>
+<li><strong>Normalisation</strong> replaces uuid, email, path, long hex, quoted values and
+numbers with placeholders, so one bug in ten tenants is one message.</li>
+<li><strong>Merge</strong> joins groups with an overlap coefficient ≥ <code>0.7</code> <strong>within the same
+app and level</strong> — the same words from another service or another severity is
+a different bug, and merging it away would hide a regression behind a
+warning. The threshold was chosen by measurement: precision 1.00 / recall
+0.72 on the labelled corpus, where Jaccard at 0.8 gave recall 0.24.</li>
+<li><strong>Merging is deterministic</strong>: the input is sorted before pairing, so the same
+store yields the same groups after a restart.</li>
+<li>The response carries <code>groups</code>, <code>raw_groups</code>, <code>merged</code> and
+<code>merge.{threshold,pairs,truncated}</code>; each merged group carries <code>variants</code> and
+up to 10 <code>members</code>. A merge that swallows everything is visible.</li>
+</ul>
+<pre><code class="language-bash">telemetry-server issues --json | jq '.groups, .raw_groups'
+</code></pre>
+<h2 id="trace--one-tasks-whole-chain"><a class="header" href="#trace--one-tasks-whole-chain"><code>trace</code> — one task’s whole chain</a></h2>
+<p><code>GET /api/v1/trace/{correlation_id}</code> returns every event sharing a correlation
+id, ordered by timestamp, with a per-app and per-level summary. Ingest, span,
+finding, crash: the chain, not a single stack trace.</p>
+<pre><code class="language-bash">bash cli.sh telemetry trace deploy-1234
+</code></pre>
+<h2 id="releases--errors-per-deploy"><a class="header" href="#releases--errors-per-deploy"><code>releases</code> — errors per deploy</a></h2>
+<p>Every envelope may carry a <code>release</code>. <code>GET /api/v1/releases</code> reports events,
+distinct issues, apps and first/last seen per release; events without one are
+reported as <code>release: null</code> — an inventory gap worth seeing, never silently
+dropped.</p>
+<pre><code class="language-bash">telemetry-server capture --app svc --message boom --release v1.4.2
+B4N1_TELEMETRY_RELEASE=v1.4.2 telemetry-server capture --app svc --message boom
+telemetry-server releases
+telemetry-server issues --json   # each group: first_release / last_release
+</code></pre>
+<p>The SDKs do the same with <code>init(app="svc", release="v1.4.2")</code> or the
+<code>B4N1_TELEMETRY_RELEASE</code> environment variable — what a container exports
+anyway.</p>
+<h2 id="stats--what-the-collector-is-doing"><a class="header" href="#stats--what-the-collector-is-doing"><code>stats</code> — what the collector is doing</a></h2>
+<pre><code class="language-bash">bash cli.sh telemetry stats --json
+</code></pre>
+<p>Counters, byte sizes, retention cap, scrub mode, per-app ingest counters,
+<code>stream_clients</code>, and <code>index.enabled</code> / <code>index.entries</code> when the optional index
+is on.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="live-stream"><a class="header" href="#live-stream">Live stream</a></h1>
+<p><code>tail --follow</code> does not poll: it replays the last page, then keeps a
+server-sent-events connection open and prints each event the collector stores.</p>
+<pre><code class="language-bash">bash cli.sh telemetry tail --follow          # live
+bash cli.sh telemetry tail --follow --poll   # cursor polling (explicit)
+curl -N http://127.0.0.1:9450/api/v1/stream  # raw SSE, same auth as the API
+</code></pre>
+<p><code>--poll</code> exists because a stream is not always possible (a proxy that buffers,
+a very old collector): it says what it is doing instead of pretending to be
+live.</p>
+<h2 id="what-the-stream-carries"><a class="header" href="#what-the-stream-carries">What the stream carries</a></h2>
+<p><strong>Exactly what was stored</strong> — scrubbed and capped — so it cannot leak what the
+store would not keep.</p>
+<ul>
+<li>A <code>: ping</code> comment every 15 s proves the reader is alive.</li>
+<li>A closed reader frees its slot on the next write.</li>
+<li>At most 16 readers are attached at once
+(<code>B4N1_TELEMETRY_STREAM_CLIENTS</code>); beyond that the collector answers
+<code>503 urn:b4n1:error:stream-full</code> instead of dropping the connection silently.</li>
+<li><code>stats</code> reports <code>stream_clients</code>.</li>
+<li>The stream is scoped by token like every other read: an app reader receives
+only its own app’s events, and the heartbeat keeps flowing.</li>
+</ul>
+<h2 id="the-tui-consumes-it"><a class="header" href="#the-tui-consumes-it">The TUI consumes it</a></h2>
+<p><code>telemetry-tui</code> reads the same stream: a reader thread raises a flag and the
+loop redraws on the next tick (60 ms), so an error appears in the panel as it
+is stored rather than up to 2 s later. The thread never carries event data —
+the panes still read over HTTP, one truth. If the stream dies it reconnects
+every second and says so once; against a collector without a stream the
+periodic refresh keeps the UI correct.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="privacy-and-retention"><a class="header" href="#privacy-and-retention">Privacy and retention</a></h1>
+<h2 id="scrubbing-happens-at-ingest"><a class="header" href="#scrubbing-happens-at-ingest">Scrubbing happens at ingest</a></h2>
+<p>Every event is scrubbed <strong>before bytes reach disk</strong>: message, <code>data</code>, backtrace
+lines and breadcrumb messages. A client can be old, foreign or simply forget to
+scrub; the collector cannot.</p>
+<pre><code>B4N1_TELEMETRY_SCRUB=on        default: structured secrets + provider tokens
+B4N1_TELEMETRY_SCRUB=strict    also long digit runs (national IDs, accounts)
+B4N1_TELEMETRY_SCRUB=off       store verbatim (explicit opt-out)
+</code></pre>
+<p>Redacted: emails, cards, <code>password=</code>, bearer tokens, API keys, AWS keys,
+GitHub/Slack/provider tokens, JWTs, PEM private-key headers, <code>*_KEY=...</code>
+assignments and high-entropy blobs. Placeholders are typed
+(<code>[REDACTED_EMAIL]</code>, <code>[REDACTED_JWT]</code>, …) so a consumer knows what was removed.
+Long lowercase hex digests (commit SHAs) and UUIDs are left readable on
+purpose: redacting them would make every error line useless.</p>
+<p>An unknown mode is a startup error — never a silent downgrade to <code>off</code>.
+<code>GET /api/v1/stats</code> reports the active mode (<code>standard</code>/<code>strict</code>/<code>off</code>).</p>
+<h2 id="pii-families"><a class="header" href="#pii-families">PII families</a></h2>
+<p>Emails, credit cards (<strong>Luhn-validated</strong>, so a 16-digit order id survives),
+Spanish DNI/NIF, IBANs and phone numbers. Overlapping matches keep the longest
+span, so a DNI that also looks like a short phone is reported as a DNI. IPv4
+addresses are redacted <strong>only in <code>strict</code></strong>: the peer address is the most
+useful signal in a network error. Dates and <code>12:34:56</code> timestamps are never
+classified as phones.</p>
+<h2 id="what-survives-debuggability-contract"><a class="header" href="#what-survives-debuggability-contract">What survives (debuggability contract)</a></h2>
+<p>The variable/field name, the placeholder type, the value length, and a stable
+fingerprint of the value:</p>
+<pre><code>DB_TOKEN=[REDACTED_CREDENTIAL fp=3f2a1c9d len=42]
+</code></pre>
+<p>Same value → same fingerprint, so two events can be compared without either
+carrying the secret; the value itself never reaches disk. Redacting the name
+too would leave an event that says something was wrong but not where.</p>
+<h2 id="retention"><a class="header" href="#retention">Retention</a></h2>
+<p>The store is capped by <code>B4N1_TELEMETRY_MAX_BYTES</code> (default 64 MiB). Retention
+runs after each successful write and on <code>POST /api/v1/purge</code>; compaction always
+cuts on a line boundary, so no event is ever truncated in half. A bad value
+panics at startup instead of silently disabling the cap.</p>
+<pre><code class="language-bash">bash cli.sh telemetry purge     # apply retention now
+bash cli.sh telemetry stats     # counters + bytes + the active cap
+</code></pre>
+<h2 id="durability"><a class="header" href="#durability">Durability</a></h2>
+<p><code>B4N1_TELEMETRY_FSYNC=always|none</code> (default <code>always</code>): <code>none</code> keeps bytes in
+the page cache — it survives a process crash, not a power cut — and removes the
+per-batch <code>fsync</code>. An invalid value aborts startup.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="alerts"><a class="header" href="#alerts">Alerts</a></h1>
+<p>Alerter v1 fired on “any fatal” and “any new fingerprint” — a rule nobody can
+tune: one noisy deploy either floods the channel or teaches everybody to ignore
+it. Rules are now data, in <code>&lt;data-dir&gt;/alerts.json</code>:</p>
+<pre><code class="language-json">{
+  "cooldown_sec": 300,
+  "channels": ["sink"],
+  "rules": [
+    { "name": "fatal", "on": "fatal" },
+    { "name": "new-issue", "on": "new_issue" },
+    { "name": "burst", "on": "threshold", "count": 50, "window_sec": 60 },
+    { "name": "burn", "on": "rate", "count": 20, "ratio": 0.5, "window_sec": 60 }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>fatal</code> — any event at level <code>fatal</code>.</li>
+<li><code>new_issue</code> — the first time a fingerprint is seen.</li>
+<li><code>threshold</code> — <code>count</code> events inside <code>window_sec</code>.</li>
+<li><code>rate</code> — <code>count</code> events inside <code>window_sec</code> of which <code>ratio</code> are error/fatal.</li>
+</ul>
+<p><strong>One page per issue per <code>cooldown</code>, across rules.</strong> A brand-new fatal matches
+both <code>fatal</code> and <code>new_issue</code>; that is one alert, not two, and ten thousand
+identical requests are one alert, not ten thousand. A <em>different</em> fingerprint
+is never silenced by the first.</p>
+<h2 id="channels"><a class="header" href="#channels">Channels</a></h2>
+<ul>
+<li><strong><code>sink</code></strong> (default) appends one JSON line to <code>&lt;data-dir&gt;/alerts.jsonl</code>,
+rotated at 1 MiB. Inspectable and testable without a network, and it is what
+<code>telemetry-server alerts</code> reads.</li>
+<li><strong><code>webhook</code></strong> POSTs the same payload. It is the paid channel: configuring
+<code>B4N1_TELEMETRY_WEBHOOK</code> without the <code>alerts</code> entitlement refuses to start.</li>
+</ul>
+<pre><code class="language-bash">bash cli.sh telemetry alerts --limit 20
+</code></pre>
+<p>A malformed <code>alerts.json</code> stops the collector naming the offending rule —
+alerting on a threshold nobody declared is worse than not booting. A missing
+file means the two defaults above, so adding the collector to an app needs no
+configuration to alert at all.</p>
+<p>A webhook delivery failure is logged and never blocks ingestion: losing an
+alert is bad, losing the event is worse.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="tokens-and-read-scoping"><a class="header" href="#tokens-and-read-scoping">Tokens and read scoping</a></h1>
+<p>One shared token makes every reporter a reader of everything. A per-app token
+is bound to one app id: it may only report as that app, and its reads are
+scoped to it.</p>
+<pre><code class="language-bash">export B4N1_TELEMETRY_DATA=/var/lib/b4n1-telemetry
+telemetry-server tokens create svc-api --label ci      # plaintext printed ONCE
+telemetry-server tokens list [--json]                  # ids + apps, hashes only
+telemetry-server tokens revoke tok_1a2b3c4d            # dead immediately
+</code></pre>
+<p>The collector resolves one scope per request, before any handler runs:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Caller</th><th>May do</th><th>Refusal</th></tr>
+</thead>
+<tbody>
+<tr><td>app token</td><td><code>POST /events</code> for <strong>its own app</strong></td><td>403 <code>urn:b4n1:error:app-mismatch</code></td></tr>
+<tr><td>app token</td><td><code>GET /events</code> (own app forced), <code>GET /issues</code>, <code>GET /releases</code>, <code>GET /trace/&lt;id&gt;</code></td><td>403 <code>urn:b4n1:error:cross-app-read</code></td></tr>
+<tr><td>app token</td><td>—</td><td>403 <code>urn:b4n1:error:admin-required</code> for <code>stats</code>, <code>purge</code></td></tr>
+<tr><td>admin token (<code>B4N1_TELEMETRY_TOKEN</code>)</td><td>everything, whole fleet</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Only the SHA-256 is stored</strong> (<code>tokens.json</code>, mode 0600). A stolen file
+hands over no working credential.</li>
+<li><strong>No anonymous admin:</strong> once <code>tokens.json</code> has entries, a request without a
+valid token is a 401 — the old “no token = open” behaviour is gone.</li>
+<li><strong>Traces stay opaque:</strong> another app’s trace answers exactly like a missing one
+(404), so a 403 cannot confirm that a correlation id exists.</li>
+<li><strong>A broken token file stops the collector</strong> instead of starting with every
+credential dropped.</li>
+<li>The stream is scoped the same way.</li>
+</ul>
+<h2 id="the-admin-token-from-a-vault"><a class="header" href="#the-admin-token-from-a-vault">The admin token from a vault</a></h2>
+<p>The admin token is the one credential an operator may need to <em>read</em>, so it can
+live in a <code>b4n1-secrets</code> vault instead of a <code>.env</code>:</p>
+<pre><code class="language-bash">telemetry-server 9450 /var/lib/b4n1-telemetry \
+    --vault /srv/.secrets --secret-key telemetry/ADMIN_TOKEN
+</code></pre>
+<p>or through the environment: <code>B4N1_TELEMETRY_VAULT</code> +
+<code>B4N1_TELEMETRY_SECRET_KEY</code>. The plaintext is resolved once at startup, in RAM,
+and the token never appears in argv or in the child environment.</p>
+<ul>
+<li><strong>One source only.</strong> Vault configured <strong>and</strong> <code>B4N1_TELEMETRY_TOKEN</code> set is
+refused (<code>urn:b4n1:error:conflicting-secret-sources</code>): ranking them silently
+would leave the ignored one looking enforced.</li>
+<li><strong>Half a vault is an error</strong> (<code>incomplete-vault-config</code>), never a guess at
+the missing half.</li>
+<li><strong>Typed startup failures</strong> — <code>secrets:locked</code>, <code>secrets:key-not-found</code>,
+<code>vault-empty</code>, <code>vault-unavailable</code> — all exit non-zero before binding.</li>
+<li><strong>Positional token refused.</strong> <code>telemetry-server 9450 DIR TOKEN</code> used to work;
+argv is readable through <code>/proc/&lt;pid&gt;/cmdline</code>, so it now fails with
+<code>urn:b4n1:error:token-in-argv</code>.</li>
+<li><strong>A locked vault cannot restart unattended.</strong> That is the honest trade: a
+service that must come back alone after a reboot keeps its credential in its
+own env file (<code>B4N1_TELEMETRY_TOKEN</code>) and uses the vault for operator
+credentials. Pick per deployment, never both.</li>
+<li>Per-app tokens are <strong>not</strong> vault material: only their hash is persisted, and
+a hash is not a secret to retrieve.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="operations"><a class="header" href="#operations">Operations</a></h1>
+<h2 id="environment"><a class="header" href="#environment">Environment</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Variable</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>B4N1_TELEMETRY_PORT</code></td><td><code>9450</code></td><td>collector port</td></tr>
+<tr><td><code>B4N1_TELEMETRY_DATA</code></td><td><code>/tmp/b4n1-telemetry</code></td><td>data directory</td></tr>
+<tr><td><code>B4N1_TELEMETRY_MAX_BYTES</code></td><td>64 MiB</td><td>retention cap</td></tr>
+<tr><td><code>B4N1_TELEMETRY_TOKEN</code></td><td>—</td><td>admin token</td></tr>
+<tr><td><code>B4N1_TELEMETRY_VAULT</code> / <code>B4N1_TELEMETRY_SECRET_KEY</code></td><td>—</td><td>admin token from a vault</td></tr>
+<tr><td><code>B4N1_TELEMETRY_SCRUB</code></td><td><code>on</code></td><td><code>on</code> / <code>strict</code> / <code>off</code></td></tr>
+<tr><td><code>B4N1_TELEMETRY_FSYNC</code></td><td><code>always</code></td><td><code>always</code> / <code>none</code></td></tr>
+<tr><td><code>B4N1_TELEMETRY_WEBHOOK</code></td><td>—</td><td>paid alert channel</td></tr>
+<tr><td><code>B4N1_TELEMETRY_RATE_EVENTS</code>, <code>_RATE_BYTES</code>, <code>_SAMPLE</code></td><td><code>0</code></td><td>default per-app quotas</td></tr>
+<tr><td><code>B4N1_TELEMETRY_MAX_EVENT_BYTES</code></td><td><code>65536</code></td><td>envelope cap</td></tr>
+<tr><td><code>B4N1_TELEMETRY_MAX_FIELD_BYTES</code></td><td><code>8192</code></td><td>per-field cap</td></tr>
+<tr><td><code>B4N1_TELEMETRY_STREAM_CLIENTS</code></td><td><code>16</code></td><td>concurrent SSE readers</td></tr>
+<tr><td><code>B4N1_TELEMETRY_INDEX</code></td><td>off</td><td>embedded <code>b4n1-db</code> index</td></tr>
+<tr><td><code>B4N1_TELEMETRY_LICENSE_KEY</code> / <code>_SECRET</code></td><td>—</td><td>paid tier</td></tr>
+</tbody>
+</table>
+</div>
+<p>Producer side (in the SDKs): <code>B4N1_TELEMETRY_{ENABLED,URL,TOKEN,LOG_DIR,RELEASE}</code>.
+An <code>ENABLED</code> value other than <code>true</code>/<code>false</code>/<code>1</code>/<code>0</code> is a startup error.</p>
+<h2 id="bench--where-the-time-goes"><a class="header" href="#bench--where-the-time-goes"><code>bench</code> — where the time goes</a></h2>
+<pre><code class="language-bash">telemetry-server bench [--events N] [--json]   # default 200 000, offline
+</code></pre>
+<p>Fills a throwaway store, then times the same functions the server uses: <code>tail</code>
+(<code>page(0,50)</code>), a filtered <code>query</code> (scan + parse + match) and <code>issues</code> (scan +
+fingerprint grouping). It prints store size, RSS, the host load average and the
+split between generating events and appending them — a slow number on a
+contended box is the box, and the output says so.</p>
+<p>Measured on a small machine, 100 000 events / 20.3 MiB (load ≈16): tail
+0.3 ms, query 35 ms, issues 0.6 s. Both <code>query</code> and <code>issues</code> scan the whole
+store, so they grow linearly.</p>
+<h2 id="optional-index-b4n1-db"><a class="header" href="#optional-index-b4n1-db">Optional index (<code>b4n1-db</code>)</a></h2>
+<pre><code class="language-bash">cargo build --release --features tui,db-index
+B4N1_TELEMETRY_INDEX=on telemetry-server 9450 /var/lib/telemetry
+</code></pre>
+<p>Exact lookups — a trace by <code>correlation_id</code>, events by <code>fingerprint</code> — are
+answered from an embedded index instead of scanning the JSONL. It is opt-in
+because it is not free: with 20 000 events, trace latency goes 224 ms → 9.4 ms,
+but ingest goes 11.0 s → 47.5 s, RSS 4.5 MiB → 56 MiB and the binary
+2.6 MB → 3.6 MB. Below ~1M events the scan is the better default.</p>
+<h2 id="mcp"><a class="header" href="#mcp">MCP</a></h2>
+<pre><code class="language-bash">telemetry-server mcp [--url URL] [--token TOKEN]
+</code></pre>
+<p>JSON-RPC 2.0 over stdio, one object per line:</p>
+<pre><code class="language-json">{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"issues","arguments":{}}}
+</code></pre>
+<p>Tools: <code>issues</code>, <code>query</code>, <code>stats</code>, <code>trace</code> (<code>correlation_id</code> required) and
+<code>releases</code>. Notifications get no answer, <code>initialize</code>/<code>ping</code> work offline, and a
+failing call is a <strong>tool</strong> error (<code>isError: true</code>) so the bridge keeps
+answering. Nothing is cached: every call is the collector’s answer.</p>
+<p><code>bash cli.sh mcp install</code> registers <code>b4n1-telemetry</code> for every detected agent
+config.</p>
+<h2 id="tui"><a class="header" href="#tui">TUI</a></h2>
+<p><code>telemetry-tui</code> is a separate binary and a pure client: it reads the same HTTP
+API, never opens the store and never mutates anything.</p>
+<pre><code>telemetry-tui [--url http://HOST:PORT] [--token TOKEN]
+</code></pre>
+<p>Three panes: issue groups, the events of the selected issue, the causal chain
+of the selected event. <code>j</code>/<code>k</code> move, <code>tab</code> switches pane, <code>enter</code> drills,
+<code>r</code> reloads, <code>q</code> quits; the mouse selects rows and focuses panes. Read-only on
+purpose: <code>purge</code> stays an admin CLI verb, never a key next to <code>q</code>.</p>
+<h2 id="exit-codes"><a class="header" href="#exit-codes">Exit codes</a></h2>
+<p><code>0</code> ok · <code>1</code> runtime failure (transport, storage, bind) · <code>2</code> usage error.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="license"><a class="header" href="#license">License</a></h1>
+<p><code>telemetry-server license [--key KEY] [--json]</code> reports the current tier.</p>
+<p>The observability core is <strong>community</strong> and needs no key: <code>serve</code>, ingest,
+<code>query</code>, <code>issues</code>, <code>trace</code>, <code>stats</code>, <code>tail</code>, <code>purge</code>, <code>demo</code>, <code>docs</code> and the
+TUI. Paid tiers add <code>alerts</code> (webhooks) and <code>export</code>.</p>
+<pre><code class="language-bash">B4N1_TELEMETRY_LICENSE_KEY      customer key (client side)
+B4N1_TELEMETRY_LICENSE_SECRET   issuer signing secret (release/server side)
+</code></pre>
+<p>A key without a configured secret is rejected loudly — the binary never
+pretends to have verified something. <code>--licenses</code> (third-party notices) stays
+keyless: the legal surface is never gated by the commercial one.</p>
+<p>The SDKs in the registries are distributed under <strong>BUSL-1.1</strong>; the bundled
+binary carries its own <strong>EULA</strong>. Both files ship with the package.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
