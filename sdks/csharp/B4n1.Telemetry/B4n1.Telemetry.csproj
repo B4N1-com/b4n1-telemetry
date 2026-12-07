@@ -8,11 +8,11 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>B4n1.Telemetry</RootNamespace>
     <AssemblyName>B4n1.Telemetry</AssemblyName>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <PackageId>B4n1.Telemetry</PackageId>
     <Authors>B4N1</Authors>
     <Description>Drop-in error reporting to your own b4n1-telemetry collector. Zero dependencies.</Description>
-    <PackageLicenseExpression>BUSL-1.1</PackageLicenseExpression>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
