@@ -119,6 +119,22 @@ telem.Capture("error", "payment failed", "payments", nil)
 
 ---
 
+## 🖥 The collector: you do not deploy it
+
+The packages above are the *client*. The piece that stores and serves the
+events is the **collector** (`telemetry-server`), and it is not something you
+have to run by hand: **the first time a client is used, it downloads the
+collector from this repository's release for `v<version>`, verifies its
+SHA-256 against the same tag's `SHA256SUMS`, starts it on a free local port and
+uses it**. Every later call reuses that process; no network is needed again.
+
+- Cache and state: `<cache>/b4n1/b4n1-telemetry/<version>/` (the collector and
+  its data directory live there).
+- Point at your own collector instead: `B4N1_TELEMETRY_URL=http://host:9450`
+  (plus `B4N1_TELEMETRY_TOKEN`) and no local process is started.
+- Never start one: `B4N1_TELEMETRY_LOCAL_SERVER=0`.
+- Offline / air-gapped: `B4N1_TELEMETRY_SERVER_BIN=/path/to/telemetry-server`.
+
 ## 🖥 Platform Support
 
 | Platform | Architectures |
