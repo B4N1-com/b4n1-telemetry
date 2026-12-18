@@ -75,6 +75,12 @@ def init(
 
     app = app or os.environ.get("B4N1_TELEMETRY_APP") or "python"
     url = url or os.environ.get("B4N1_TELEMETRY_URL")
+    if not url:
+        # Sin colector configurado, el paquete se trae EL SUYO: descarga el
+        # colector del release (verificado), lo arranca y usa esa URL. Antes de
+        # esto los eventos se quedaban en cola y se perdian: la mitad publicada.
+        from ._local_server import ensure_local_collector
+        url = ensure_local_collector()
     token = token or os.environ.get("B4N1_TELEMETRY_TOKEN")
     client = client or Client(url=url, token=token, app=app, release=release)
 

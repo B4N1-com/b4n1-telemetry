@@ -46,6 +46,21 @@ function init({
   ...options
 } = {}) {
   if (installed.client) return installed.client;
+  if (!url && !client) {
+    // Sin colector configurado, el paquete trae EL SUYO: se descarga del
+    // release (verificado por SHA-256) y se arranca. `init` es sincrono, asi
+    // que el arranque va en un helper que devuelve la URL ya probada.
+    const { execFileSync } = require('child_process');
+    const path = require('path');
+    const script = `require(${JSON.stringify(path.join(__dirname, 'collector.js'))})` +
+      `.ensureLocalCollector().then(u => process.stdout.write(u || ''))` +
+      `.catch(e => { process.stderr.write(String((e && e.message) || e)); process.exit(1); })`;
+    try {
+      url = execFileSync(process.execPath, ['-e', script], { encoding: 'utf8', timeout: 120000 }).trim() || undefined;
+    } catch (e) {
+      process.stderr.write(`[b4n1-telemetry] no se pudo arrancar el colector local: ${String((e && (e.stderr || e.message)) || e).trim()}\n`);
+    }
+  }
   const active = client || new Client({ url, token, app, release, ...options });
   installed.client = active;
 
