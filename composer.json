@@ -1,6 +1,6 @@
 {
   "name": "b4n1/b4n1-telemetry",
-  "description": "Sovereign telemetry collector \u2014 durable queue, secret scrubbing, typed API",
+  "description": "Sovereign telemetry collector — durable queue, secret scrubbing, typed API",
   "type": "library",
   "license": "BUSL-1.1",
   "keywords": [
@@ -18,18 +18,15 @@
   ],
   "homepage": "https://b4n1.com",
   "support": {
-    "issues": "https://github.com/B4N1-com/b4n1-secrets/issues",
-    "source": "https://github.com/B4N1-com/b4n1-secrets"
+    "issues": "https://github.com/B4N1-com/b4n1-telemetry/issues",
+    "source": "https://github.com/B4N1-com/b4n1-telemetry"
   },
   "autoload": {
     "psr-4": {
-      "B4N1\\Secrets\\": "sdks/php/src/"
+      "B4N1\\Telemetry\\": "sdks/php/src/"
     }
   },
-  "bin": [
-    "sdks/php/bin/b4n1secrets"
-  ],
   "require": {
-    "php": ">=7.4"
+    "php": ">=8.0"
   }
 }
