@@ -1,6 +1,6 @@
 {
   "name": "b4n1-telemetry",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Drop-in error reporting to a b4n1-telemetry collector: uncaught exceptions, batching, correlation. Zero dependencies.",
   "license": "BUSL-1.1",
   "main": "index.js",

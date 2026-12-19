@@ -56,7 +56,7 @@ func collectorVersion() string {
 	if v := os.Getenv("B4N1_TELEMETRY_VERSION"); v != "" {
 		return v
 	}
-	return "0.1.2"
+	return "0.1.3"
 }
 
 // PlatformKey maps (goos, goarch) to a published platform or "".
