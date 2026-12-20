@@ -103,7 +103,9 @@ function download(url, dest) {
 
 /** Descarga/cachea/verifica el colector y devuelve su ruta. */
 async function resolveCollector() {
-  const explicit = (process.env[BIN_ENV] || '').trim();
+  // B4N1_TELEMETRY_BIN es el nombre uniforme del ecosistema; el nombre
+  // propio del colector sigue valiendo como alias.
+  const explicit = (process.env.B4N1_TELEMETRY_BIN || process.env[BIN_ENV] || '').trim();
   if (explicit) {
     if (!fs.existsSync(explicit)) {
       throw fail('telemetry-binary-not-found', `${BIN_ENV}=${explicit} no existe (la variable es la puerta offline y no cae a otra ruta)`);

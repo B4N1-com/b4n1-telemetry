@@ -35,7 +35,7 @@ module B4n1Telemetry
     def version
       @version ||= File.read(File.expand_path('../VERSION', __dir__)).strip
     rescue StandardError
-      '0.1.3'
+      '0.1.4'
     end
 
     def platform_key
@@ -89,7 +89,10 @@ module B4n1Telemetry
 
     # Descarga/cachea/verifica el colector y devuelve su ruta.
     def resolve_collector
-      explicit = ENV.fetch(BIN_ENV, '').strip
+      # B4N1_TELEMETRY_BIN es el nombre uniforme del ecosistema; el nombre
+      # propio del colector sigue valiendo como alias.
+      explicit = ENV.fetch('B4N1_TELEMETRY_BIN', '').strip
+      explicit = ENV.fetch(BIN_ENV, '').strip if explicit.empty?
       unless explicit.empty?
         unless File.file?(explicit)
           raise ResolveError, "telemetry-binary-not-found: #{BIN_ENV}=#{explicit} no existe (la variable es la puerta offline)"

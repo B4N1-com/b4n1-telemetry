@@ -39,4 +39,4 @@ __all__ = [
     "now_iso",
     "shutdown",
 ]
-__version__ = "0.1.3"
+__version__ = "0.1.4"

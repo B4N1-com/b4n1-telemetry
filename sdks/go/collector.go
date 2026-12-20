@@ -56,7 +56,7 @@ func collectorVersion() string {
 	if v := os.Getenv("B4N1_TELEMETRY_VERSION"); v != "" {
 		return v
 	}
-	return "0.1.3"
+	return "0.1.4"
 }
 
 // PlatformKey maps (goos, goarch) to a published platform or "".
@@ -140,7 +140,13 @@ func download(url, dest string) error {
 
 // ResolveCollector downloads/caches/verifies the collector and returns its path.
 func ResolveCollector() (string, error) {
-	if explicit := strings.TrimSpace(os.Getenv(binEnv)); explicit != "" {
+	// B4N1_TELEMETRY_BIN es el nombre uniforme del ecosistema; el nombre
+	// propio del colector sigue valiendo como alias.
+	explicit := strings.TrimSpace(os.Getenv("B4N1_TELEMETRY_BIN"))
+	if explicit == "" {
+		explicit = strings.TrimSpace(os.Getenv(binEnv))
+	}
+	if explicit != "" {
 		if _, err := os.Stat(explicit); err != nil {
 			return "", cErr("telemetry-binary-not-found",
 				"%s=%s no existe (la variable es la puerta offline)", binEnv, explicit)

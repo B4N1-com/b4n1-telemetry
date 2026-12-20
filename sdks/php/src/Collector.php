@@ -32,7 +32,7 @@ final class Collector
     {
         if (self::$version === null) {
             $f = dirname(__DIR__) . '/VERSION';
-            self::$version = is_file($f) ? trim((string) file_get_contents($f)) : '0.1.3';
+            self::$version = is_file($f) ? trim((string) file_get_contents($f)) : '0.1.4';
         }
         return self::$version;
     }
@@ -76,7 +76,12 @@ final class Collector
     /** Descarga/cachea/verifica el colector y devuelve su ruta. */
     public static function resolve(): string
     {
-        $explicit = trim((string) (getenv(self::BIN_ENV) ?: ''));
+        // B4N1_TELEMETRY_BIN es el nombre uniforme del ecosistema; el nombre
+        // propio del colector sigue valiendo como alias.
+        $explicit = trim((string) (getenv('B4N1_TELEMETRY_BIN') ?: ''));
+        if ($explicit === '') {
+            $explicit = trim((string) (getenv(self::BIN_ENV) ?: ''));
+        }
         if ($explicit !== '') {
             if (!is_file($explicit)) {
                 throw new CollectorError('telemetry-binary-not-found', self::BIN_ENV . "=$explicit no existe (la variable es la puerta offline)");

@@ -60,7 +60,7 @@ public final class Collector {
 
     public static String version() {
         String v = System.getenv("B4N1_TELEMETRY_VERSION");
-        return v != null && !v.isBlank() ? v : "0.1.2";
+        return v != null && !v.isBlank() ? v : "0.1.4";
     }
 
     /** (so, arch) → plataforma publicada, o null. */
@@ -107,8 +107,7 @@ public final class Collector {
     }
 
     private static String sha256(Path file) throws Exception {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        return sha256Hex(md.digest(Files.readAllBytes(file)));
+        return sha256Hex(Files.readAllBytes(file));
     }
 
     private static String readSums(String text, String asset) {
@@ -136,7 +135,12 @@ public final class Collector {
 
     /** Descarga/cachea/verifica el colector y devuelve su ruta. */
     public static Path resolve() {
-        String explicit = env(BIN_ENV);
+        // B4N1_TELEMETRY_BIN es el nombre uniforme del ecosistema; el nombre
+        // propio del colector sigue valiendo como alias.
+        String explicit = env("B4N1_TELEMETRY_BIN");
+        if (explicit.isEmpty()) {
+            explicit = env(BIN_ENV);
+        }
         if (!explicit.isEmpty()) {
             Path p = Paths.get(explicit);
             if (!Files.isRegularFile(p)) {
