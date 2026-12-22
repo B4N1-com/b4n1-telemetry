@@ -60,7 +60,7 @@ public final class Collector {
 
     public static String version() {
         String v = System.getenv("B4N1_TELEMETRY_VERSION");
-        return v != null && !v.isBlank() ? v : "0.1.4";
+        return v != null && !v.isBlank() ? v : "0.1.5";
     }
 
     /** (so, arch) → plataforma publicada, o null. */

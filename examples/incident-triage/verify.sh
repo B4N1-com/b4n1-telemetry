@@ -7,7 +7,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="$(mktemp -d /tmp/incident-triage-verify.XXXXXX)"
-TELEMETRY_VER=0.1.4
+TELEMETRY_VER=0.1.5
 CACHE="$WORK/cache/telemetry"
 export B4N1_TELEMETRY_CACHE_DIR="$CACHE"
 

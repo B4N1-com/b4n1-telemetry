@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Incident Triage: send failures from two releases and read them back.
 
-Uses the published b4n1-telemetry Python SDK (0.1.4). The SDK starts a local
+Uses the published b4n1-telemetry Python SDK (0.1.5). The SDK starts a local
 collector on first use, so the example runs offline with no server setup:
 
   release v1.4.0  checkout starts, upload fails for 5 tenants, one crash

@@ -56,7 +56,7 @@ namespace B4n1.Telemetry
             get
             {
                 var v = Environment.GetEnvironmentVariable("B4N1_TELEMETRY_VERSION");
-                return string.IsNullOrWhiteSpace(v) ? "0.1.4" : v.Trim();
+                return string.IsNullOrWhiteSpace(v) ? "0.1.5" : v.Trim();
             }
         }
 

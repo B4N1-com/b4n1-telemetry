@@ -32,7 +32,7 @@ final class Collector
     {
         if (self::$version === null) {
             $f = dirname(__DIR__) . '/VERSION';
-            self::$version = is_file($f) ? trim((string) file_get_contents($f)) : '0.1.4';
+            self::$version = is_file($f) ? trim((string) file_get_contents($f)) : '0.1.5';
         }
         return self::$version;
     }

@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>B4n1.Telemetry</RootNamespace>
     <AssemblyName>B4n1.Telemetry</AssemblyName>
-    <Version>0.1.4</Version>
+    <Version>0.1.5</Version>
     <PackageId>B4n1.Telemetry</PackageId>
     <Authors>B4N1</Authors>
     <Description>Drop-in error reporting to your own b4n1-telemetry collector. Zero dependencies.</Description>

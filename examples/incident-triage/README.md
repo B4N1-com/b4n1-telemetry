@@ -1,6 +1,6 @@
 # Incident Triage
 
-A small runnable example for **b4n1-telemetry** (0.1.4), the Python SDK for a
+A small runnable example for **b4n1-telemetry** (0.1.5), the Python SDK for a
 telemetry collector you own.
 
 The SDK is a thin wrapper: on first use it downloads the precompiled collector
@@ -27,14 +27,14 @@ needed, and the example runs offline.
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-pip install b4n1-telemetry==0.1.4
+pip install b4n1-telemetry==0.1.5
 ```
 
 To use the collector asset directly from GitHub, download it with its checksum
 file and verify the SHA-256:
 
 ```bash
-base="https://github.com/B4N1-com/b4n1-telemetry/releases/download/v0.1.4"
+base="https://github.com/B4N1-com/b4n1-telemetry/releases/download/v0.1.5"
 curl -fsSL "$base/telemetry-server-linux-amd64" -o telemetry-server-linux-amd64
 curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
 grep '  telemetry-server-linux-amd64$' SHA256SUMS > SHA256SUMS.asset
