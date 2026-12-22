@@ -51,21 +51,65 @@ OK
 
 No network outside the machine, no account, no external service. Exit code 0 and `OK`.
 
-## Use case: start the collector, send events, read them back with `query`
+## Use case: exactly these commands
 
-Start a collector on a free port with its own data directory:
+Copy and paste this whole block into an empty directory. It downloads and verifies the collector, starts it on port 9472 with its own data directory, creates a clean Python environment, installs the client, sends one real event and reads it back with `query`, `issues` and `trace`.
 
 ```bash
-./telemetry-server-linux-amd64 9471 ./telemetry-data
+set -e
+base="https://github.com/B4N1-com/b4n1-telemetry/releases/download/v0.1.5"
+curl -fsSL "$base/telemetry-server-linux-amd64" -o telemetry-server-linux-amd64
+curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
+grep '  telemetry-server-linux-amd64$' SHA256SUMS > SHA256SUMS.asset
+sha256sum -c SHA256SUMS.asset
+chmod +x telemetry-server-linux-amd64
+
+./telemetry-server-linux-amd64 9472 ./telemetry-data > collector.log 2>&1 &
+for i in $(seq 1 40); do (echo > /dev/tcp/127.0.0.1/9472) 2>/dev/null && break; sleep 0.25; done
+
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -q b4n1-telemetry
+
+cat > incident.py <<'PY'
+import b4n1_telemetry
+
+b4n1_telemetry.init(url="http://127.0.0.1:9472", app="checkout", release="v1.4.2")
+b4n1_telemetry.capture("payment failed", level="error", module="payments",
+                       correlation_id="req-42", data={"order": "order-1001"})
+print("flushed", b4n1_telemetry.flush())
+PY
+
+python incident.py
+
+export B4N1_TELEMETRY_URL=http://127.0.0.1:9472
+./telemetry-server-linux-amd64 query --app checkout --level error --json
+./telemetry-server-linux-amd64 issues --json
+./telemetry-server-linux-amd64 trace req-42 --json
 ```
 
-In another terminal, send a small checkout incident through the installed SDK:
+Any free port works: change `9472` in the three places where it appears (collector start, `init(url=...)`, `B4N1_TELEMETRY_URL`).
+
+Real output of that block on the test machine (exit code 0):
+
+```text
+telemetry-server-linux-amd64: OK
+flushed True
+{"bytes":244,"count":1,"events":[{"event":{"app":"checkout","backtrace":[],"breadcrumbs":[],"correlation_id":"req-42","data":{"order":"order-1001"},"level":"error","message":"payment failed","module":"payments","release":"v1.4.2","timestamp":"2026-12-22T18:06:37.811Z"},"v":1}],"has_more":false,"next_cursor":244,"scanned":1,"skipped":0}
+{"groups":1,"issues":[{"app":"checkout","count":1,"fingerprint":"593192dec7d143bb","first_release":"v1.4.2","first_seen":"2026-12-22T18:06:37.811Z","last_release":"v1.4.2","last_seen":"2026-12-22T18:06:37.811Z","level":"error","message":"payment failed","module":"payments","normalized":"payment failed","top_frame":""}],"merge":{"pairs":0,"threshold":0.7,"truncated":false},"merged":1,"overflow":0,"raw_groups":1,"scanned":1,"truncated":false}
+{"apps":["checkout"],"correlation_id":"req-42","count":1,"events":[{"event":{"app":"checkout","backtrace":[],"breadcrumbs":[],"correlation_id":"req-42","data":{"order":"order-1001"},"level":"error","message":"payment failed","module":"payments","release":"v1.4.2","timestamp":"2026-12-22T18:06:37.811Z"},"v":1}],"levels":{"error":1},"returned":1,"truncated":false}
+```
+
+One captured event; `query` found it (`count: 1`, `scanned: 1`); `issues` put it in one group with fingerprint `593192dec7d143bb`; `trace req-42` returned the same event on its correlation chain.
+
+### A broader incident on the same collector
+
+Five events through the same client show the rest: scrubbing, grouping, a fatal with backtrace, and per-release counts.
 
 ```python
 import b4n1_telemetry
 
-b4n1_telemetry.init(url="http://127.0.0.1:9471", app="checkout", release="v1.4.2")
-
+b4n1_telemetry.init(url="http://127.0.0.1:9472", app="checkout", release="v1.4.2")
 b4n1_telemetry.capture("checkout started", level="info", module="checkout",
                        correlation_id="req-42", data={"order": "order-1001"})
 b4n1_telemetry.capture("payment failed", level="error", module="payments",
@@ -81,37 +125,17 @@ b4n1_telemetry.capture("login failed for alice@example.com password=supersecret"
 print("flushed", b4n1_telemetry.flush())
 ```
 
-It printed `flushed True`.
-
-Now query the collector with the same binary:
-
-```bash
-export B4N1_TELEMETRY_URL=http://127.0.0.1:9471
-./telemetry-server-linux-amd64 query --app checkout --level error --json
-```
-
-The result, trimmed to the facts:
+`query --app checkout --level error --json` then returned `count: 3`, `scanned: 5`:
 
 ```json
-{
-  "bytes": 1341,
-  "count": 3,
-  "events": [
-    {"event": {"level": "error", "module": "payments", "message": "payment failed",
-               "correlation_id": "req-42", "release": "v1.4.2",
-               "data": {"gateway": "card", "order": "order-1001"}}},
-    {"event": {"level": "error", "module": "payments", "message": "payment failed",
-               "correlation_id": "req-43", "release": "v1.4.2",
-               "data": {"gateway": "card", "order": "order-1002"}}},
-    {"event": {"level": "error", "module": "auth",
-               "message": "login failed for [REDACTED_EMAIL] password=[REDACTED_PASSWORD] [fp=f75778f7 len=11]",
-               "correlation_id": "req-44", "release": "v1.4.2"}}
-  ],
-  "has_more": false, "next_cursor": 1341, "scanned": 5, "skipped": 0
-}
+{"count": 3, "has_more": false, "next_cursor": 1341, "scanned": 5, "skipped": 0, "events": [
+  {"event": {"level": "error", "module": "payments", "message": "payment failed", "correlation_id": "req-42", "release": "v1.4.2"}},
+  {"event": {"level": "error", "module": "payments", "message": "payment failed", "correlation_id": "req-43", "release": "v1.4.2"}},
+  {"event": {"level": "error", "module": "auth", "message": "login failed for [REDACTED_EMAIL] password=[REDACTED_PASSWORD] [fp=f75778f7 len=11]", "correlation_id": "req-44", "release": "v1.4.2"}}
+]}
 ```
 
-Three errors, `scanned: 5`, and the auth event shows `[REDACTED_EMAIL]` and `[REDACTED_PASSWORD]`: scrubbing happens at ingest, so what is filtered before storage cannot leak later. `query --q payment --json` returned `count: 2` — the two payment events, with their order ids intact.
+The auth event shows `[REDACTED_EMAIL]` and `[REDACTED_PASSWORD]`: scrubbing happens at ingest, so what is filtered before storage cannot leak later. `query --q payment --json` returned `count: 2` — the two payment events, with their order ids intact.
 
 ## Grouping, the request chain and deploys
 
@@ -152,10 +176,9 @@ The two identical failures from different requests collapsed into **one issue wi
 
 ## How to check it yourself
 
-1. Create a clean environment and install the client: `python3 -m venv .venv && . .venv/bin/activate && pip install b4n1-telemetry`.
-2. Run the collector download and `sha256sum -c` block above; it must print `telemetry-server-linux-amd64: OK`.
-3. Run `./telemetry-server-linux-amd64 demo`; expect `OK` and exit code 0.
-4. Start the collector on a free port, run the Python capture block, then run the four read commands (`query`, `issues`, `trace req-42`, `releases`). Expect `count: 3` with the scrubbed message, one issue with `count: 2`, a three-event trace and one release with 5 events.
+1. Copy the `set -e` block from [Use case](#use-case-exactly-these-commands) into an empty directory; it must print `telemetry-server-linux-amd64: OK` and `flushed True`, and exit 0.
+2. Check the three JSON answers: `count: 1` from `query`, one issue with `count: 1` from `issues`, and one event from `trace req-42`.
+3. Optional: run `./telemetry-server-linux-amd64 demo`; expect `OK` and exit code 0.
 
 Useful extras: `./telemetry-server-linux-amd64 docs --list` prints the offline manual, `tail --follow` streams events live, and `mcp` speaks JSON-RPC over stdio so an agent reads the same data.
 
