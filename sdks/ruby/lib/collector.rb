@@ -35,7 +35,7 @@ module B4n1Telemetry
     def version
       @version ||= File.read(File.expand_path('../VERSION', __dir__)).strip
     rescue StandardError
-      '0.1.5'
+      '0.1.6'
     end
 
     def platform_key
