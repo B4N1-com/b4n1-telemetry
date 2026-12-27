@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="b4n1telemetry_presentation.png" alt="B4N1 Telemetry — Errors with frames, grouped, on your own disk." width="100%" />
+  <img src="../b4n1telemetry_presentation.png" alt="B4N1 Telemetry — Errors with frames, grouped, on your own disk." width="100%" />
 </p>
 
 <div align="center">
 
 # 📊 b4n1-telemetry
 
-**Télémétrie souveraine. Entrées d'événements, file d'attente durable sur le disque local, API de lecture et sortie de l'interface utilisateur du terminal : pas de compte SaaS, pas de flotte d'agents, rien ne quitte la machine.**
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
-[English](README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+**Télémétrie souveraine. Des événements dans, une file d'attente durable sur le disque local, une lecture API et une interface utilisateur de terminal : pas de compte SaaS, pas de flotte d'agents, rien ne quitte la machine.**
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-telemetry.svg)](https://pypi.org/project/b4n1-telemetry/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-telemetry.svg)](https://pypi.org/project/b4n1-telemetry/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-telemetry.svg)](https://pepy.tech/project/b4n1-telemetry)
@@ -22,22 +22,25 @@
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-telemetry.svg)](https://packagist.org/packages/b4n1/b4n1-telemetry)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-telemetry/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-telemetry/sdks/go)
 
+> **📖 Manuel complet — [b4n1-com.github.io/b4n1-telemetry](https://b4n1-com.github.io/b4n1-telemetry/)**
+
 </div>
 
 ---
 
-## 📦 Installation — 6 registres, 1 contrat filaire
+## 📦 Installation — 7 registres, 1 contrat filaire
 
 | Enregistrement | Langue | Emballer | Commande |
 |----------|----------|---------|---------|
-| **PyPI** | Python3.10+ | `b4n1-telemetry` | `pip install b4n1-telemetry` |
-| **npm** | Noeud.js | `b4n1-telemetry` | `npm install b4n1-telemetry` |
-| **NuGet** | .NET/C# | `B4n1.Telemetry` | `dotnet add package B4n1.Telemetry` |
-| **RubisGemmes** | Rubis | `b4n1-telemetry` | `gem install b4n1-telemetry` |
-| **Emballeur** | PHP8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
-| **Aller** | Allez 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
+| **PyPI** | Python 3.10+ | `b4n1-telemetry` | `pip install b4n1-telemetry` |
+| **npm** | Node.js | `b4n1-telemetry` | `npm install b4n1-telemetry` |
+| **NuGet** | .NET / C# | `B4n1.Telemetry` | `dotnet add package B4n1.Telemetry` |
+| **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
+| **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
+| **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
+| **Maven Central** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6 en attente là-bas) |
 
-Chaque client parle du même contrat — `POST /api/v1/events` avec un tableau JSON d'enveloppes et un jeton de porteur - de sorte que le collecteur s'exécute une fois et que l'un des six clients lui parle.
+Chaque client parle du même contrat — `POST /api/v1/events` avec un JSON une série d'enveloppes et un jeton au porteur - de sorte que le collecteur s'exécute une fois et que n'importe lequel des clients lui parle.
 
 ---
 
@@ -109,20 +112,39 @@ telem.Capture("error", "payment failed", "payments", nil)
 | **Chaîne causale** | Un identifiant de corrélation renvoie le chemin complet emprunté par une requête, dans l'ordre. |
 | **Problèmes groupés** | Normalisation plus une fusion de similarité mesurée : précision 1,00 / rappel 0,72 sur le corpus étiqueté, épinglé par la suite de tests. |
 | **Empreinte délimitée** | Le magasin se compacte en fonction d'une limite d'octets que vous avez définie ; une série complète de 10 000 événements a mesuré 17 Mio de résident. |
-| **Lecture auto-hébergée** | Requête, problèmes, trace et statistiques sur la même API sur laquelle les clients écrivent. |
+| **Lecture auto-hébergée** | Requête, problèmes, trace et statistiques sur le même API les clients écrivent. |
 
 ---
+
+## 🖥 Le collecteur : vous ne le déployez pas
+
+Les packages ci-dessus sont le *client*. La pièce qui stocke et sert le
+events est le **collecteur** (`telemetry-server`), et ce n'est pas quelque chose que vous
+doit être exécuté manuellement : **la première fois qu'un client est utilisé, il télécharge le
+collecteur de la version de ce référentiel pour `v<version>`, vérifie son
+SHA-256 contre les mêmes tags `SHA256SUMS`, le démarre sur un port local libre et
+l'utilise**. Chaque appel ultérieur réutilise ce processus ; plus aucun réseau n’est nécessaire.
+
+- Cache et état : `<cache>/b4n1/b4n1-telemetry/<version>/` (le collectionneur et
+  son répertoire de données y réside).
+- Pointez plutôt votre propre collectionneur : `B4N1_TELEMETRY_URL=http://host:9450`
+  (plus `B4N1_TELEMETRY_TOKEN`) et aucun processus local n'est démarré.
+- Ne jamais en démarrer un : `B4N1_TELEMETRY_LOCAL_SERVER=0`.
+- Hors ligne / air-gapé : `B4N1_TELEMETRY_SERVER_BIN=/path/to/telemetry-server`.
 
 ## 🖥 Prise en charge de la plateforme
 
 | Plate-forme | Architectures |
 |----------|---------------|
-| **Linux** | x86_64 (statique, aucun runtime à installer) |
+| **Linux** | x86_64, bras64, x86 |
+| **macOS** | x86_64, bras64 |
+| **Windows** | x86_64, x86 |
 
-Le collecteur est un processus sans dépendances externes ; les clients sont des wrappers légers sur HTTP.
+Le collecteur est un processus sans dépendances externes ; les clients sont minces HTTP.
 
 ---
 
 ## 📄 Licence
 
-Licence Business Source 1.1 — voir [LICENCE](LICENSE) et [CLUF.txt](EULA.txt).
+Licence Business Source 1.1 — voir [LICENCE](../LICENSE) et [EULA.SMS](../EULA.txt).
+
