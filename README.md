@@ -28,7 +28,7 @@
 
 ---
 
-## 📦 Installation — 6 registries, 1 wire contract
+## 📦 Installation — 7 registries, 1 wire contract
 
 | Registry | Language | Package | Command |
 |----------|----------|---------|---------|
@@ -38,6 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
+| **Maven Central** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6 pending there) |
 
 Every client speaks the same contract — `POST /api/v1/events` with a JSON array of envelopes and a bearer token — so the collector runs once and any of the clients speaks to it.
 
