@@ -25,7 +25,7 @@ it posts a JSON batch, keeps a bounded queue and honours `Retry-After`.
 | Python | PyPI | `pip install b4n1-telemetry` |
 | JavaScript | npm | `npm install b4n1-telemetry` |
 | .NET | NuGet | `dotnet add package B4n1.Telemetry` |
-| Ruby | RubyGems | `gem install b4n1_telemetry` |
+| Ruby | RubyGems | `gem install b4n1-telemetry` |
 | PHP | Packagist | `composer require b4n1/b4n1-telemetry` |
 | Go | module | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
 | Java | JAR | built from the tree, distributed as a release artifact |
