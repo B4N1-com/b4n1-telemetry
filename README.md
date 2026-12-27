@@ -10,10 +10,6 @@
 
 **Sovereign telemetry. Events in, a durable queue on local disk, a read API and a terminal UI out — no SaaS account, no agent fleet, nothing leaving the machine.**
 
-[English](README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
-
-[English](README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
-
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-telemetry.svg)](https://pypi.org/project/b4n1-telemetry/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-telemetry.svg)](https://pypi.org/project/b4n1-telemetry/)
@@ -43,7 +39,7 @@
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
 
-Every client speaks the same contract — `POST /api/v1/events` with a JSON array of envelopes and a bearer token — so the collector runs once and any of the six clients speaks to it.
+Every client speaks the same contract — `POST /api/v1/events` with a JSON array of envelopes and a bearer token — so the collector runs once and any of the clients speaks to it.
 
 ---
 
@@ -139,7 +135,9 @@ uses it**. Every later call reuses that process; no network is needed again.
 
 | Platform | Architectures |
 |----------|---------------|
-| **Linux** | x86_64 (static, no runtime to install) |
+| **Linux** | x86_64, arm64, x86 |
+| **macOS** | x86_64, arm64 |
+| **Windows** | x86_64, x86 |
 
 The collector is one process with no external dependencies; the clients are thin wrappers over HTTP.
 
