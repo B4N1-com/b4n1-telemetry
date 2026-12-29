@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven Центральный** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (там ожидается версия 0.1.6) |
+| **Maven Центральный** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` (там ожидается версия 0.1.6) |
 
 Каждый клиент говорит об одном и том же контракте — `POST /api/v1/events` с JSON массив конвертов и токена на предъявителя — поэтому сборщик запускается один раз, и любой из клиентов обращается к нему.
 

@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven 본부** | Java 11세 이상 | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6이 보류 중입니다) |
+| **Maven 본부** | Java 11세 이상 | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` (0.1.6이 보류 중입니다) |
 
 모든 고객은 동일한 계약을 체결합니다. `POST /api/v1/events` 와 JSON 봉투 배열과 전달자 토큰 - 수집기가 한 번 실행되고 클라이언트 중 하나가 이에 대해 이야기합니다.
 

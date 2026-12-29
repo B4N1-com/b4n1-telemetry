@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven Central** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6 en attente là-bas) |
+| **Maven Central** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` (0.1.6 en attente là-bas) |
 
 Chaque client parle du même contrat — `POST /api/v1/events` avec un JSON une série d'enveloppes et un jeton au porteur - de sorte que le collecteur s'exécute une fois et que n'importe lequel des clients lui parle.
 

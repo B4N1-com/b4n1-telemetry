@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven 中央** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` （0.1.6 待定） |
+| **Maven 中央** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` （0.1.6 待定） |
 
 每个客户都讲同一份合同—— `POST /api/v1/events` 与一个 JSON 一组信封和一个不记名令牌——因此收集器运行一次，任何客户端都可以与它对话。
 

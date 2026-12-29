@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven Zentral** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6 dort ausstehend) |
+| **Maven Zentral** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` (0.1.6 dort ausstehend) |
 
 Jeder Kunde spricht den gleichen Vertrag – `POST /api/v1/events` mit einem JSON Eine Reihe von Umschlägen und ein Inhaber-Token – der Collector wird also einmal ausgeführt und jeder der Clients spricht mit ihm.
 

@@ -38,7 +38,7 @@
 | **RubyGems** | Ruby | `b4n1-telemetry` | `gem install b4n1-telemetry` |
 | **Packagist** | PHP 8.1+ | `b4n1/b4n1-telemetry` | `composer require b4n1/b4n1-telemetry` |
 | **Go** | Go 1.21+ | `b4n1-telemetry/sdks/go` | `go get github.com/B4N1-com/b4n1-telemetry/sdks/go` |
-| **Maven सेंट्रल** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.1` (0.1.6 वहां लंबित है) |
+| **Maven सेंट्रल** | Java 11+ | `com.b4n1:b4n1-telemetry` | `com.b4n1:b4n1-telemetry:0.1.6` (0.1.6 वहां लंबित है) |
 
 प्रत्येक ग्राहक एक ही अनुबंध बोलता है - `POST /api/v1/events` के साथ JSON लिफाफों की श्रृंखला और एक वाहक टोकन - इसलिए कलेक्टर एक बार चलता है और कोई भी ग्राहक उससे बात करता है।
 
